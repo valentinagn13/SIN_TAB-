@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="400" viewBox="0 0 400 400">
+  <!-- Imagen de relleno cuando un producto no tiene foto o falla la carga -->
+  <rect width="400" height="400" fill="#f6e9ed"/>
+  <path d="M200 250 C150 210 130 185 130 160 a35 35 0 0 1 70 -8 a35 35 0 0 1 70 8 c0 25 -20 50 -70 90z" fill="none" stroke="#c81e52" stroke-width="8" stroke-linejoin="round"/>
+  <text x="200" y="305" font-family="Georgia, serif" font-size="22" fill="#6b5a5f" text-anchor="middle">Imagen no disponible</text>
+</svg>

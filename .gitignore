@@ -1,0 +1,15 @@
+# Dependencias y build
+node_modules
+dist
+
+# Variables de entorno (nunca subirlas al repositorio)
+.env
+.env.local
+.env.*.local
+
+# Sistema / editor
+.DS_Store
+Thumbs.db
+.vscode/*
+!.vscode/extensions.json
+*.log
