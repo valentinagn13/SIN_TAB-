@@ -1,10 +1,9 @@
 import { useCallback, useEffect, useState } from 'react';
-import { CATEGORIES, GROUPS, STORAGE_KEYS, STORE } from './config.js';
+import { CATEGORIES, GROUPS, STORE } from './config.js';
 import { useProducts } from './hooks/useProducts.js';
 import { useCart } from './hooks/useCart.js';
 import { useRoute, navigate, findProduct, Link } from './router.jsx';
 
-import AgeGate from './components/AgeGate.jsx';
 import Header from './components/Header.jsx';
 import Banner from './components/Banner.jsx';
 import StarProducts from './components/StarProducts.jsx';
@@ -19,14 +18,6 @@ import ProductPage from './pages/ProductPage.jsx';
 const DEFAULT_TITLE = document.title;
 const DEFAULT_DESCRIPTION = document.querySelector('meta[name="description"]')?.getAttribute('content') ?? '';
 
-function readAgeAccepted() {
-  try {
-    return localStorage.getItem(STORAGE_KEYS.ageGate) === 'si';
-  } catch {
-    return false;
-  }
-}
-
 /** Actualiza el título de la pestaña y la descripción SEO de cada página. */
 function setPageMeta(title, description) {
   document.title = title;
@@ -34,17 +25,6 @@ function setPageMeta(title, description) {
 }
 
 export default function App() {
-  // ---- Aviso de mayoría de edad ----------------------------------------
-  const [isAdult, setIsAdult] = useState(readAgeAccepted);
-  const acceptAge = () => {
-    try {
-      localStorage.setItem(STORAGE_KEYS.ageGate, 'si');
-    } catch {
-      /* sin almacenamiento: se volverá a preguntar la próxima vez */
-    }
-    setIsAdult(true);
-  };
-
   // ---- Avisos (toasts) -------------------------------------------------
   const [toasts, setToasts] = useState([]);
   const dismissToast = useCallback((id) => setToasts((t) => t.filter((x) => x.id !== id)), []);
@@ -84,8 +64,8 @@ export default function App() {
 
   // Bloquea el scroll del fondo cuando hay una ventana abierta
   useEffect(() => {
-    document.body.style.overflow = !isAdult || cartOpen ? 'hidden' : '';
-  }, [isAdult, cartOpen]);
+    document.body.style.overflow = cartOpen ? 'hidden' : '';
+  }, [cartOpen]);
 
   // Título y descripción de la pestaña según la página
   useEffect(() => {
@@ -167,7 +147,6 @@ export default function App() {
 
   return (
     <>
-      {!isAdult && <AgeGate onAccept={acceptAge} />}
 
       {/* Aviso superior (no queda fijo: se va al hacer scroll) */}
       <p className="topbar">🛵 Domicilio Manizales y Villamaría · 🇨🇴 Envíos nacionales · Envío discreto</p>

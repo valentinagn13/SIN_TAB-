@@ -823,20 +823,6 @@ a { color: var(--color-primary); }
 .qty__btn:disabled { color: #c9b8bd; }
 .qty__value { min-width: 28px; text-align: center; font-weight: 700; }
 
-/* Aviso de edad */
-.age-gate {
-  position: fixed; inset: 0; z-index: 100; display: grid; place-items: center; padding: 16px;
-  background: linear-gradient(160deg, var(--color-secondary) 0%, var(--color-secondary-2) 55%, var(--color-primary) 100%);
-}
-.age-gate__box {
-  width: min(440px, 100%); text-align: center; overflow: hidden;
-  background: var(--color-surface); border-radius: var(--radius); box-shadow: var(--shadow);
-}
-.age-gate__brand { background: var(--color-secondary); padding: 20px 16px; }
-.age-gate__logo { width: 260px; max-width: 85%; height: auto; margin: 0 auto; }
-.age-gate__title { margin: 22px 0 6px; font-family: var(--font-title); letter-spacing: 0.06em; color: var(--color-secondary); }
-.age-gate__text { margin: 0 22px 20px; font-size: 1.05rem; }
-.age-gate__actions { display: flex; flex-direction: column; gap: 10px; padding: 0 22px 24px; }
 
 /* Toasts */
 .toasts {
@@ -932,7 +918,6 @@ a { color: var(--color-primary); }
 @media (min-width: 640px) {
   .header__name { display: inline; }
   .grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
-  .age-gate__actions { flex-direction: row; justify-content: center; }
   .footer__inner { flex-direction: row; justify-content: space-between; }
   .footer__contact { text-align: right; }
 

@@ -124,7 +124,6 @@ export const SHEETS = {
 
 // Claves usadas en localStorage / sessionStorage
 export const STORAGE_KEYS = {
-  ageGate: 'sintabu_mayor_de_edad',
   cart: 'sintabu_carrito_v1',
   productsCache: 'sintabu_productos_v7',
 };
