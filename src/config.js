@@ -42,7 +42,7 @@ export const GROUPS = [
     key: 'cosmeticos-eroticos',
     label: 'Cosméticos eróticos',
     short: 'Cosméticos',
-    description: 'Lubricantes, aceites de masaje, estimulantes, retardantes, feromonas y preservativos.',
+    description: 'Lubricantes, potenciadores y estimulantes, retardantes, masajes, feromonas y preservativos.',
     subcategories: [
       { key: 'lubricantes-intimos', sheet: 'Lubricantes intimos', label: 'Lubricantes íntimos', gid: '0' },
       { key: 'lubricantes-anales', sheet: 'Lubricantes anales', label: 'Lubricantes anales', gid: '1950268844' },
@@ -50,10 +50,9 @@ export const GROUPS = [
       { key: 'multiorgasmos', sheet: 'Multiorgasmos', label: 'Multiorgasmos', gid: '665998253' },
       { key: 'estrechantes', sheet: 'Estrechantes', label: 'Estrechantes', gid: '2108174544' },
       { key: 'retardantes', sheet: 'Retardantes', label: 'Retardantes', gid: '533514527' },
-      { key: 'estimulantes-femeninos', sheet: 'Estimulantes femeninos', label: 'Estimulantes femeninos', gid: '1318461590' },
-      { key: 'energizantes', sheet: 'Energizantes', label: 'Energizantes', gid: '886153085' },
-      { key: 'potenciadores-masculinos', sheet: 'Potenciadores masculinos', label: 'Potenciadores masculinos', gid: '772770306' },
-      { key: 'masajes-sensuales', sheet: 'Para masajes sensuales', label: 'Para masajes sensuales', gid: '2051454841' },
+      // Antes eran "Estimulantes femeninos", "Energizantes" y "Potenciadores masculinos"
+      { key: 'potenciadores-y-estimulantes', sheet: 'Potenciadores y estimulantes', label: 'Potenciadores y estimulantes', gid: '1318461590' },
+      { key: 'masajes-sensuales', sheet: 'Masajes sensuales', label: 'Masajes sensuales', gid: '2051454841' },
       { key: 'feromonas', sheet: 'Feromonas', label: 'Feromonas', gid: '1830011897' },
       { key: 'preservativos', sheet: 'Preservativos', label: 'Preservativos', gid: '1913894123' },
     ],
@@ -65,10 +64,10 @@ export const GROUPS = [
     description: 'Vibradores, balas, dildos, anillos, juguetes anales y masculinos.',
     subcategories: [
       { key: 'juguetes', sheet: 'Juguetes', label: 'Juguetes', gid: '713968353' },
+      { key: 'anillos-y-fundas', sheet: 'Anillos y fundas', label: 'Anillos y fundas', gid: '1233302862' },
       { key: 'vibradores', sheet: 'Vibradores', label: 'Vibradores', gid: '804696567' },
       { key: 'balas-y-huevos', sheet: 'Balas y huevos vibradores', label: 'Balas y huevos vibradores', gid: '865014695' },
       { key: 'dildos', sheet: 'Dildos', label: 'Dildos', gid: '862232839' },
-      { key: 'anillos-y-fundas', sheet: 'Anillos y fundas', label: 'Anillos y fundas', gid: '1233302862' },
       { key: 'anales', sheet: 'Anales', label: 'Anales', gid: '926935439' },
       { key: 'juguetes-masculinos', sheet: 'Juguetes masculinos', label: 'Juguetes masculinos', gid: '711607042' },
     ],
@@ -77,9 +76,10 @@ export const GROUPS = [
     key: 'lenceria',
     label: 'Lencería',
     short: 'Lencería',
-    description: 'Lencería, disfraces, tangas y complementos para sorprender.',
+    description: 'Lencería femenina, disfraces sensuales, tangas y complementos para sorprender.',
     subcategories: [
-      { key: 'lenceria-y-disfraces', sheet: 'Lencería y disfraces', label: 'Lencería y disfraces', gid: '1170935832' },
+      { key: 'lenceria-femenina', sheet: 'Lencería femenina', label: 'Lencería femenina', gid: '1170935832' },
+      { key: 'disfraces-sensuales', sheet: 'Disfraces sensuales', label: 'Disfraces sensuales', gid: '1804347855' },
       { key: 'tangas-y-complementos', sheet: 'Tangas y complementos', label: 'Tangas y complementos', gid: '1468535729' },
     ],
   },
@@ -125,7 +125,7 @@ export const SHEETS = {
 // Claves usadas en localStorage / sessionStorage
 export const STORAGE_KEYS = {
   cart: 'sintabu_carrito_v1',
-  productsCache: 'sintabu_productos_v7',
+  productsCache: 'sintabu_productos_v8',
 };
 
 // Rutas de imágenes en /public (BASE_URL hace que funcionen en GitHub Pages)

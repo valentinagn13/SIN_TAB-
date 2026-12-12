@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { CATEGORIES, GROUPS, STORE } from '../config.js';
 import { Link } from '../router.jsx';
 import { normalizeText } from '../utils/format.js';
+import { discountLabel } from '../utils/pricing.js';
 import ProductGrid from '../components/ProductGrid.jsx';
 import ProductCard from '../components/ProductCard.jsx';
 import Breadcrumb from '../components/Breadcrumb.jsx';
@@ -184,12 +185,77 @@ export function getPromos(products) {
     .sort((a, b) => (b.stock > 0) - (a.stock > 0) || b.discount - a.discount || a.name.localeCompare(b.name));
 }
 
+// ---------------------------------------------------------------------
+// Efecto de entrada de /promociones: los porcentajes de descuento que hay
+// salen "volando" desde abajo como globos, se mecen de lado y se desvanecen
+// arriba. Dura unos 5 segundos y luego desaparece solo.
+// ---------------------------------------------------------------------
+const BURST_COUNT = 26; // cuántas etiquetas salen
+const BURST_STYLES = ['red', 'wine', 'gold', 'blush']; // colores (ver CSS .burst__tag--*)
+
+function PromoBurst({ discounts }) {
+  const [done, setDone] = useState(false);
+
+  // Las etiquetas se calculan una sola vez al entrar
+  const [tags] = useState(() => {
+    const labels = [...new Set(discounts.map((d) => discountLabel(d)))];
+    if (!labels.length) return [];
+    return Array.from({ length: BURST_COUNT }, (_, i) => {
+      const r = (min, max) => min + Math.random() * (max - min);
+      return {
+        id: i,
+        label: labels[i % labels.length],
+        style: BURST_STYLES[i % BURST_STYLES.length],
+        left: r(3, 92), // posición horizontal (% del ancho)
+        size: r(0.8, 1.55), // tamaño relativo
+        delay: r(0, 1.6), // segundos
+        duration: r(2.8, 4.2), // segundos de subida
+        sway: r(18, 55) * (Math.random() < 0.5 ? -1 : 1), // vaivén lateral (px)
+        spin: r(-25, 25), // giro (grados)
+        shape: Math.random() < 0.25 ? 'heart' : 'tag',
+      };
+    });
+  });
+
+  useEffect(() => {
+    if (!tags.length) return undefined;
+    const t = setTimeout(() => setDone(true), 6500);
+    return () => clearTimeout(t);
+  }, [tags.length]);
+
+  if (done || !tags.length) return null;
+
+  return (
+    <div className="burst" aria-hidden="true">
+      {tags.map((t) => (
+        <span
+          key={t.id}
+          className="burst__rise"
+          style={{
+            left: `${t.left}%`,
+            '--size': t.size,
+            '--delay': `${t.delay}s`,
+            '--dur': `${t.duration}s`,
+            '--sway': `${t.sway}px`,
+            '--spin': `${t.spin}deg`,
+          }}
+        >
+          <span className={`burst__tag burst__tag--${t.style} burst__tag--${t.shape}`}>{t.label}</span>
+        </span>
+      ))}
+    </div>
+  );
+}
+
 /** Página /promociones: todos los productos con rebaja. */
 export function PromosPage({ products, query, qtyById, onAdd }) {
   const q = normalizeText(query);
-  const promos = getPromos(products).filter((p) => !q || normalizeText(p.name).includes(q));
+  const allPromos = getPromos(products);
+  const promos = allPromos.filter((p) => !q || normalizeText(p.name).includes(q));
   return (
     <>
+      {/* Porcentajes que salen volando al entrar */}
+      <PromoBurst discounts={allPromos.map((p) => p.discount)} />
       <section className="cat-hero" style={{ '--hero': `url("${heroPromos}")` }}>
         <h1 className="cat-hero__title">Promociones</h1>
         <p className="cat-hero__text">

@@ -15,7 +15,30 @@ export function buildWhatsAppUrl(text = '') {
  * @param {Array<{name:string, ref:string, qty:number, price:number}>} items
  * @param {number} total
  */
-export function buildOrderMessage(items, total) {
+// Formas de entrega y medios de pago del pedido.
+// La tarjeta (débito o crédito) solo se acepta en la tienda física.
+export const DELIVERY = {
+  pickup: 'Recoger en tienda física',
+  home: 'Envío a domicilio',
+};
+export const PAYMENTS = {
+  efectivo: 'Efectivo',
+  transferencia: 'Transferencia',
+  sistecredito: 'Sistecrédito',
+  tarjeta: 'Tarjeta débito o crédito',
+};
+/** Medios de pago permitidos según la forma de entrega. */
+export function paymentsFor(delivery) {
+  return delivery === 'home' ? ['efectivo', 'transferencia', 'sistecredito'] : ['efectivo', 'transferencia', 'tarjeta', 'sistecredito'];
+}
+
+/**
+ * Mensaje del pedido para WhatsApp: productos, total y datos de entrega.
+ * @param {Array} items   productos del carrito
+ * @param {number} total  total del pedido
+ * @param {object} [order] { delivery: 'pickup'|'home', name, idNumber, address, neighborhood, city, payment }
+ */
+export function buildOrderMessage(items, total, order) {
   const lines = items.map((item, i) => {
     const subtotal = item.price * item.qty;
     return (
@@ -24,12 +47,25 @@ export function buildOrderMessage(items, total) {
     );
   });
 
+  const data = [];
+  if (order) {
+    data.push(`*Entrega:* ${DELIVERY[order.delivery]}`);
+    if (order.delivery === 'pickup') data.push(`*Tienda:* ${STORE.address}`);
+    data.push(`*Nombre:* ${order.name}`);
+    if (order.delivery === 'home') {
+      if (order.idNumber) data.push(`*Cédula:* ${order.idNumber}`);
+      data.push(`*Dirección:* ${order.address}`, `*Barrio:* ${order.neighborhood}`, `*Ciudad:* ${order.city}`);
+    }
+    data.push(`*Medio de pago:* ${PAYMENTS[order.payment]}`);
+  }
+
   return [
     `Hola ${STORE.name}, quiero hacer el siguiente pedido:`,
     '',
     lines.join('\n'),
     '',
-    `TOTAL: ${formatPrice(total)}`,
+    `*TOTAL:* ${formatPrice(total)}`,
+    ...(data.length ? ['', ...data] : []),
     '',
     'Quedo atento a la confirmación. ¡Gracias!',
   ].join('\n');

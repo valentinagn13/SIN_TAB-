@@ -4,14 +4,35 @@ import { buildWhatsAppUrl, ADVICE_MESSAGE } from '../utils/whatsapp.js';
 // =====================================================================
 // BANNER DEL INICIO (todo el ancho de la página, sin flechas ni puntos)
 // Toma automáticamente TODAS las imágenes de la carpeta src/img.
-// Para cambiar el banner basta con agregar o quitar imágenes en esa carpeta
-// (se muestran en orden alfabético por nombre de archivo).
+// Orden: primero las de FIRST_IMAGES (en ese orden) y después el resto en
+// orden aleatorio, distinto en cada visita.
 // =====================================================================
-const IMAGES = Object.entries(
+
+// Nombres de archivo (sin carpeta) que van primero en el banner
+const FIRST_IMAGES = [
+  'f3244bcb-a676-49cc-b00f-a0c404d1752e.jfif', // 1.ª
+  'f0722b79-9601-4684-8891-7e72ed58b54d.jfif', // 2.ª
+  'c8faa695-781c-4f30-9481-1a6248d4094a.jfif', // 3.ª
+];
+
+const ALL = Object.entries(
   import.meta.glob('../img/*.{jpg,jpeg,jfif,png,webp,avif}', { eager: true, import: 'default' })
-)
-  .sort(([a], [b]) => a.localeCompare(b))
-  .map(([, url]) => url);
+).map(([path, url]) => ({ name: path.split('/').pop(), url }));
+
+/** Mezcla una lista al azar (Fisher-Yates). */
+function shuffle(list) {
+  const a = [...list];
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+const IMAGES = [
+  ...FIRST_IMAGES.map((name) => ALL.find((img) => img.name === name)).filter(Boolean),
+  ...shuffle(ALL.filter((img) => !FIRST_IMAGES.includes(img.name))),
+].map((img) => img.url);
 
 const INTERVAL_MS = 4500; // tiempo que se ve cada imagen
 const SLIDE_MS = 700; // duración del deslizamiento

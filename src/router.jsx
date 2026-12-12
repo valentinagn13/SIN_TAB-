@@ -4,8 +4,8 @@
 // Rutas:
 //   /                                   -> inicio
 //   /lenceria                           -> categoría grande (con sus subcategorías)
-//   /lenceria/lenceria-y-disfraces      -> subcategoría
-//   /lenceria/lenceria-y-disfraces/Nombre_Producto -> producto
+//   /lenceria/lenceria-femenina      -> subcategoría
+//   /lenceria/lenceria-femenina/Nombre_Producto -> producto
 // =====================================================================
 import { useEffect, useState } from 'react';
 import { CATEGORIES, GROUPS } from './config.js';
