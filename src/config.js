@@ -11,7 +11,7 @@ export const STORE = {
   // Horario de la tienda física (se muestra en el pie de página)
   hours: 'Tienda física: lun. a vie. 9:30 am a 6:00 pm · sáb. hasta 5:30 pm',
   whatsappDisplay: '301 547 1861',
-  // Formato internacional (57 = Colombia), sin "+" ni espacios, para wa.me
+  // Formato internacional (57 = Colombia), sin "+" ni espacios, para los enlaces de WhatsApp
   whatsappNumber: '573015471861',
   // Redes sociales (se muestran en el pie de página)
   instagram: [
@@ -63,7 +63,6 @@ export const GROUPS = [
     short: 'Juguetes',
     description: 'Vibradores, balas, dildos, anillos, juguetes anales y masculinos.',
     subcategories: [
-      { key: 'juguetes', sheet: 'Juguetes', label: 'Juguetes', gid: '713968353' },
       { key: 'anillos-y-fundas', sheet: 'Anillos y fundas', label: 'Anillos y fundas', gid: '1233302862' },
       { key: 'vibradores', sheet: 'Vibradores', label: 'Vibradores', gid: '804696567' },
       { key: 'balas-y-huevos', sheet: 'Balas y huevos vibradores', label: 'Balas y huevos vibradores', gid: '865014695' },
@@ -125,7 +124,7 @@ export const SHEETS = {
 // Claves usadas en localStorage / sessionStorage
 export const STORAGE_KEYS = {
   cart: 'sintabu_carrito_v1',
-  productsCache: 'sintabu_productos_v8',
+  productsCache: 'sintabu_productos_v9',
 };
 
 // Rutas de imágenes en /public (BASE_URL hace que funcionen en GitHub Pages)

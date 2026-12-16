@@ -5,7 +5,7 @@ import { InstagramIcon } from './Icons.jsx';
 /** Pie de página con nombre, dirección y WhatsApp. */
 // Contacto de quien desarrolla el catálogo (línea final del pie de página)
 const DEV_WHATSAPP = '573113630754';
-const DEV_URL = `https://wa.me/${DEV_WHATSAPP}?text=${encodeURIComponent('Hola, quiero un catálogo web como el de Sin Tabú.')}`;
+const DEV_URL = `https://api.whatsapp.com/send?phone=${DEV_WHATSAPP}&text=${encodeURIComponent('Hola, quiero un catálogo web como el de Sin Tabú.')}`;
 
 // Medios de pago: el ícono es el nombre del archivo en src/img/pagos/
 const PAY_ICONS = Object.fromEntries(

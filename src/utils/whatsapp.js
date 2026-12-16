@@ -4,10 +4,14 @@
 import { STORE } from '../config.js';
 import { formatPrice } from './format.js';
 
-/** Enlace wa.me con el texto codificado con encodeURIComponent. */
+/**
+ * Enlace para abrir el chat de WhatsApp con el texto ya escrito.
+ * Se usa api.whatsapp.com/send en vez de wa.me: con wa.me, WhatsApp en el
+ * computador (Windows) muestra los emojis del mensaje como "�".
+ */
 export function buildWhatsAppUrl(text = '') {
-  const base = `https://wa.me/${STORE.whatsappNumber}`;
-  return text ? `${base}?text=${encodeURIComponent(text)}` : base;
+  const base = `https://api.whatsapp.com/send?phone=${STORE.whatsappNumber}`;
+  return text ? `${base}&text=${encodeURIComponent(text)}` : base;
 }
 
 /**
@@ -49,14 +53,15 @@ export function buildOrderMessage(items, total, order) {
 
   const data = [];
   if (order) {
-    data.push(`*Entrega:* ${DELIVERY[order.delivery]}`);
-    if (order.delivery === 'pickup') data.push(`*Tienda:* ${STORE.address}`);
-    data.push(`*Nombre:* ${order.name}`);
+    // Cada dato con su emoji para que el mensaje se lea claro en WhatsApp
+    data.push(`📦 *Entrega:* ${DELIVERY[order.delivery]}`);
+    if (order.delivery === 'pickup') data.push(`🏬 *Tienda:* ${STORE.address}`);
+    data.push(`👤 *Nombre:* ${order.name}`);
     if (order.delivery === 'home') {
-      if (order.idNumber) data.push(`*Cédula:* ${order.idNumber}`);
-      data.push(`*Dirección:* ${order.address}`, `*Barrio:* ${order.neighborhood}`, `*Ciudad:* ${order.city}`);
+      if (order.idNumber) data.push(`🪪 *Cédula:* ${order.idNumber}`);
+      data.push(`📍 *Dirección:* ${order.address}`, `🏘️ *Barrio:* ${order.neighborhood}`, `🏙️ *Ciudad:* ${order.city}`);
     }
-    data.push(`*Medio de pago:* ${PAYMENTS[order.payment]}`);
+    data.push(`💰 *Medio de pago:* ${PAYMENTS[order.payment]}`);
   }
 
   return [
